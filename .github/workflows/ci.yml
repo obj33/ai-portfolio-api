@@ -1,0 +1,17 @@
+name: Python checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run unit and integration tests
+        run: python3 -m unittest -v
+      - name: Build local-only Docker image
+        run: docker build -t portfolio-api:test .
